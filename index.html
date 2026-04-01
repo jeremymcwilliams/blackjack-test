@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+        <div class="title-container">
+            <h1>🃏 Blackjack</h1>
+            <p>Player vs. Dealer</p>
+            <button id="start-btn" class="primary-btn">Start Game</button>
+        </div>
+    </div>
+
+    <!-- Wager Screen -->
+    <div id="wager-screen" class="screen hidden">
+        <div class="wager-container">
+            <h2>Place Your Wager</h2>
+            <div class="balance-display">
+                Balance: $<span id="balance">100</span>
+            </div>
+            <div class="wager-input-group">
+                <label for="wager-input">Wager Amount:</label>
+                <input type="number" id="wager-input" min="1" max="100" placeholder="Enter amount">
+                <button id="deal-btn" class="primary-btn">Deal Cards</button>
+            </div>
+            <div id="wager-error" class="error-message hidden"></div>
+        </div>
+    </div>
+
+    <!-- Playing Screen -->
+    <div id="playing-screen" class="screen hidden">
+        <div class="game-info">
+            <div class="balance-display">Balance: $<span id="game-balance">100</span></div>
+            <div class="wager-display">Wager: $<span id="current-wager">0</span></div>
+        </div>
+
+        <!-- Dealer Section -->
+        <div class="dealer-section">
+            <h3>Dealer</h3>
+            <div class="hand-value">Value: <span id="dealer-value">0</span></div>
+            <div id="dealer-cards" class="card-container"></div>
+        </div>
+
+        <!-- Player Section -->
+        <div class="player-section">
+            <h3>Player</h3>
+            <div class="hand-value">Value: <span id="player-value">0</span></div>
+            <div id="player-cards" class="card-container"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="hit-btn" class="action-btn">Hit</button>
+            <button id="stand-btn" class="action-btn">Stand</button>
+            <button id="surrender-btn" class="action-btn">Surrender</button>
+        </div>
+
+        <div id="game-message" class="game-message"></div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen hidden">
+        <div class="result-container">
+            <h2 id="result-title">Hand Result</h2>
+            <div id="result-message" class="result-message"></div>
+            <div class="balance-display">
+                New Balance: $<span id="result-balance">100</span>
+            </div>
+            <div class="result-buttons">
+                <button id="play-again-btn" class="primary-btn">Play Again</button>
+                <button id="quit-btn" class="secondary-btn">Quit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen hidden">
+        <div class="gameover-container">
+            <h2>Game Over</h2>
+            <p>You're out of money!</p>
+            <p>Better luck next time.</p>
+            <button id="restart-btn" class="primary-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

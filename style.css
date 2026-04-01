@@ -1,0 +1,399 @@
+/* CSS Custom Properties */
+:root {
+    --casino-green: #0f5132;
+    --felt-green: #1a6e42;
+    --card-white: #ffffff;
+    --card-shadow: rgba(0, 0, 0, 0.3);
+    --gold: #ffd700;
+    --red-suit: #dc3545;
+    --black-suit: #212529;
+    --button-green: #198754;
+    --button-hover: #146c43;
+    --button-danger: #dc3545;
+    --card-width: 80px;
+    --card-height: 112px;
+    --border-radius: 8px;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, var(--casino-green) 0%, var(--felt-green) 100%);
+    min-height: 100vh;
+    color: var(--card-white);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Felt texture overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Screen Management */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+}
+
+/* Start Screen */
+.title-container {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--gold);
+}
+
+.title-container h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    color: var(--gold);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.title-container p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* Wager Screen */
+.wager-container, .result-container, .gameover-container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--gold);
+    text-align: center;
+    min-width: 300px;
+}
+
+.balance-display {
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.wager-input-group {
+    margin: 20px 0;
+}
+
+.wager-input-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.wager-input-group input {
+    width: 150px;
+    padding: 10px;
+    font-size: 1rem;
+    border: 2px solid var(--button-green);
+    border-radius: 4px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Playing Screen Layout */
+#playing-screen {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 15px 30px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--gold);
+}
+
+.wager-display {
+    font-size: 1.2rem;
+    color: var(--card-white);
+    font-weight: bold;
+}
+
+.dealer-section, .player-section {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.dealer-section h3, .player-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--gold);
+}
+
+.hand-value {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Card Container */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    min-height: calc(var(--card-height) + 20px);
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Card Styles */
+.card {
+    width: var(--card-width);
+    height: var(--card-height);
+    background: var(--card-white);
+    border: 2px solid #333;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 2px 2px 8px var(--card-shadow);
+    transition: transform 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--black-suit);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card.red {
+    color: var(--red-suit);
+}
+
+.card.dealing {
+    transform: translateX(-100px) rotate(-10deg);
+    animation: dealCard 0.5s ease forwards;
+}
+
+@keyframes dealCard {
+    to {
+        transform: translateX(0) rotate(0deg);
+    }
+}
+
+/* Card Back (Kitten) */
+.card-back {
+    background: linear-gradient(135deg, #8b4513, #a0522d);
+    color: var(--card-white);
+    font-size: 2rem;
+    border: 2px solid #654321;
+}
+
+.card-back::before {
+    content: '🐱';
+    font-size: 1.8rem;
+}
+
+/* Card face layout for rank and suit */
+.card-face {
+    background: var(--card-white);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 4px;
+    text-align: center;
+}
+
+.card-rank {
+    font-size: 0.8rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.card-suit {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: var(--border-radius);
+    background: var(--button-green);
+    color: var(--card-white);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 100px;
+}
+
+.action-btn:hover:not(:disabled) {
+    background: var(--button-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.action-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#surrender-btn {
+    background: var(--button-danger);
+}
+
+#surrender-btn:hover:not(:disabled) {
+    background: #b02a37;
+}
+
+/* Primary and Secondary Buttons */
+.primary-btn, .secondary-btn {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 10px;
+    min-width: 120px;
+}
+
+.primary-btn {
+    background: var(--button-green);
+    color: var(--card-white);
+}
+
+.primary-btn:hover {
+    background: var(--button-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--card-white);
+    border: 2px solid var(--card-white);
+}
+
+.secondary-btn:hover {
+    background: var(--card-white);
+    color: var(--casino-green);
+}
+
+/* Game Message */
+.game-message {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-height: 30px;
+    color: var(--gold);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Result Screen */
+.result-container h2, .gameover-container h2 {
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.result-message {
+    font-size: 1.3rem;
+    margin: 20px 0;
+    line-height: 1.4;
+}
+
+.result-buttons {
+    margin-top: 20px;
+}
+
+/* Error Message */
+.error-message {
+    color: var(--button-danger);
+    font-size: 0.9rem;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.error-message.hidden {
+    display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    :root {
+        --card-width: 50px;
+        --card-height: 70px;
+    }
+
+    .title-container h1 {
+        font-size: 2.5rem;
+    }
+
+    .game-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .action-btn {
+        min-width: 150px;
+    }
+
+    .card-container {
+        gap: 5px;
+    }
+
+    .card-suit {
+        font-size: 1rem;
+    }
+}
